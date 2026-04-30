@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Squat Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -40,32 +40,28 @@
       position: relative;
     }
 
-    /* BANNER */
+    /* BANNER — full image, natural height */
     .banner {
       width: 100%;
       flex-shrink: 0;
       position: relative;
-      overflow: hidden;
-      height: 90px;
     }
     .banner img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
+      height: auto;
       display: block;
     }
     .banner::after {
       content: '';
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      height: 24px;
+      height: 20px;
       background: linear-gradient(to bottom, transparent, var(--navy));
     }
 
     /* ADD WORKOUT BTN */
     .add-btn-wrap {
-      padding: 10px 16px 8px;
+      padding: 8px 16px 6px;
       flex-shrink: 0;
     }
     .add-btn {
@@ -94,33 +90,36 @@
       margin-top: -2px;
     }
 
-    /* CHART AREA */
+    /* BALLS IMAGE STRIP */
+    .balls-strip {
+      flex-shrink: 0;
+      padding: 2px 16px 6px;
+    }
+    .balls-strip img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      max-height: 68px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* CHART SECTION */
     .chart-section {
       flex: 1;
       display: flex;
       flex-direction: column;
       min-height: 0;
-      padding: 0 12px 8px;
+      padding: 0 4px 6px;
     }
-    .chart-label-row {
+    .chart-legend-row {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-      margin-bottom: 4px;
+      padding: 0 8px 2px;
       flex-shrink: 0;
-    }
-    .chart-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gray);
-    }
-    .chart-legend {
-      display: flex;
       gap: 10px;
-      align-items: center;
     }
     .legend-item {
       display: flex;
@@ -135,7 +134,7 @@
     .legend-line {
       width: 14px;
       height: 2px;
-      background: var(--cream);
+      background: #1a1a2e;
       border-radius: 2px;
     }
     .legend-dot {
@@ -143,26 +142,73 @@
       height: 10px;
       border-radius: 50%;
       background: var(--red);
-      border: 1.5px solid var(--white);
+      border: 1.5px solid #555;
+    }
+
+    .chart-outer {
+      flex: 1;
+      display: flex;
+      flex-direction: row;
+      min-height: 0;
+      align-items: stretch;
+    }
+    .y-axis-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+      font-weight: 900;
+      font-size: 13px;
+      color: #c8001e;
+      background: white;
+      padding: 8px 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 4px;
+      border-right: 3px solid #c8001e;
+      flex-shrink: 0;
+      width: 28px;
+    }
+    .chart-and-x {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: white;
     }
     .chart-wrap {
       flex: 1;
       position: relative;
       min-height: 0;
+      background: white;
     }
     #mainChart { width: 100% !important; height: 100% !important; }
+    .x-axis-label {
+      font-family: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+      font-weight: 900;
+      font-size: 14px;
+      color: #c8001e;
+      text-align: center;
+      padding: 4px 0 5px;
+      letter-spacing: 6px;
+      background: white;
+      border-top: 3px solid #c8001e;
+      flex-shrink: 0;
+    }
 
     .empty-state {
       display: none;
+      position: absolute;
+      inset: 0;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      flex: 1;
       gap: 8px;
-      color: var(--gray);
+      color: #888;
       font-family: 'Barlow Condensed', sans-serif;
       font-size: 14px;
       letter-spacing: 1px;
+      background: white;
     }
 
     /* MODAL OVERLAY */
@@ -319,21 +365,91 @@
       padding-left: 2px;
       white-space: nowrap;
     }
-    .squat-input {
+
+    /* SQUAT PICKER BUTTON */
+    .squat-pick-btn {
       width: 62px;
       background: rgba(255,255,255,0.07);
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 6px;
-      color: var(--white);
+      color: var(--gray);
       font-family: 'Barlow Condensed', sans-serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       text-align: center;
       padding: 5px 4px;
-      outline: none;
-      transition: border-color 0.15s;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
     }
-    .squat-input:focus { border-color: var(--red); }
+    .squat-pick-btn.has-value {
+      color: var(--white);
+      border-color: rgba(200,0,30,0.5);
+    }
+    .squat-pick-btn:hover { border-color: var(--red); }
+
+    /* SQUAT PICKER POPUP */
+    .picker-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5,10,18,0.8);
+    }
+    .picker-overlay.open { display: flex; }
+    .picker-box {
+      background: var(--navy2);
+      border: 1px solid rgba(200,0,30,0.5);
+      border-radius: 16px;
+      padding: 20px 16px 16px;
+      width: 310px;
+      max-width: 92vw;
+    }
+    .picker-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .picker-opt {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: var(--cream);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 10px 4px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .picker-opt:hover { background: rgba(200,0,30,0.25); border-color: var(--red); }
+    .picker-opt.selected { background: var(--red); border-color: var(--red2); color: white; }
+    .picker-cancel {
+      width: 100%;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      color: var(--gray);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 9px 0;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+    .picker-cancel:hover { border-color: rgba(255,255,255,0.3); color: var(--white); }
+
     .add-set-row td {
       padding: 6px 4px 10px;
       text-align: center;
@@ -374,7 +490,7 @@
 </head>
 <body>
 
-<div class="app-shell" id="appShell">
+<div class="app-shell">
 
   <div class="banner">
     <img src="banner.png" alt="Squat Tracker Banner" />
@@ -384,30 +500,37 @@
     <button class="add-btn" id="openModalBtn">ADD WORKOUT</button>
   </div>
 
+  <div class="balls-strip">
+    <img src="balls.png" alt="Medicine Balls 6 8 10 12 LB" />
+  </div>
+
   <div class="chart-section">
-    <div class="chart-label-row">
-      <span class="chart-title">Performance History</span>
-      <div class="chart-legend">
-        <div class="legend-item"><div class="legend-line"></div> Daily Total</div>
-        <div class="legend-item"><div class="legend-dot"></div> Sets</div>
+    <div class="chart-legend-row">
+      <div class="legend-item"><div class="legend-line"></div> Daily Total</div>
+      <div class="legend-item"><div class="legend-dot"></div> Sets</div>
+    </div>
+    <div class="chart-outer">
+      <div class="y-axis-label">NUMBER OF SQUATS</div>
+      <div class="chart-and-x">
+        <div class="chart-wrap">
+          <canvas id="mainChart" role="img" aria-label="Squat history chart"></canvas>
+          <div id="emptyState" class="empty-state">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="opacity:0.25">
+              <circle cx="24" cy="24" r="22" stroke="#888" stroke-width="2"/>
+              <circle cx="24" cy="24" r="12" stroke="#888" stroke-width="1.5"/>
+              <text x="24" y="29" text-anchor="middle" fill="#888" font-size="12" font-family="sans-serif">0</text>
+            </svg>
+            <span>Log your first workout above</span>
+          </div>
+        </div>
+        <div class="x-axis-label">DATE</div>
       </div>
-    </div>
-    <div class="chart-wrap">
-      <canvas id="mainChart" role="img" aria-label="Squat workout history chart showing sets as dots and daily totals as a line"></canvas>
-    </div>
-    <div id="emptyState" class="empty-state">
-      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="opacity:0.3">
-        <circle cx="24" cy="24" r="22" stroke="#8a9bb0" stroke-width="2"/>
-        <circle cx="24" cy="24" r="12" stroke="#8a9bb0" stroke-width="1.5"/>
-        <text x="24" y="28" text-anchor="middle" fill="#8a9bb0" font-size="11" font-family="Bebas Neue, sans-serif">0</text>
-      </svg>
-      <span>Log your first workout above</span>
     </div>
   </div>
 
 </div>
 
-<!-- MODAL -->
+<!-- WORKOUT MODAL -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <div class="modal-banner">
@@ -421,53 +544,32 @@
       </div>
       <button class="close-btn" id="closeModalBtn">&#x2715;</button>
     </div>
-
     <div class="workout-table-wrap">
-      <table class="workout-table" id="workoutTable">
+      <table class="workout-table">
         <thead>
           <tr>
             <th class="row-label-th">Set</th>
             <th class="col-header">
               <div class="col-header-inner">
-                <svg class="ball-svg" viewBox="0 0 44 44">
-                  <circle cx="22" cy="22" r="20" fill="#1a1a2e" stroke="rgba(200,0,30,0.6)" stroke-width="1.5"/>
-                  <path d="M22 2 Q42 12 42 22 Q42 34 22 42 Q14 34 14 22 Q14 10 22 2Z" fill="rgba(180,0,20,0.85)"/>
-                  <text x="22" y="21" text-anchor="middle" fill="white" font-family="Bebas Neue,sans-serif" font-size="10" font-weight="bold">6</text>
-                  <text x="22" y="30" text-anchor="middle" fill="white" font-family="Barlow Condensed,sans-serif" font-size="7">LB</text>
-                </svg>
+                <svg class="ball-svg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#1a1a2e" stroke="rgba(200,0,30,0.6)" stroke-width="1.5"/><path d="M22 2 Q42 12 42 22 Q42 34 22 42 Q14 34 14 22 Q14 10 22 2Z" fill="rgba(180,0,20,0.85)"/><text x="22" y="21" text-anchor="middle" fill="white" font-family="Bebas Neue,sans-serif" font-size="10" font-weight="bold">6</text><text x="22" y="30" text-anchor="middle" fill="white" font-family="Barlow Condensed,sans-serif" font-size="7">LB</text></svg>
                 <span class="ball-lb">6 LB</span>
               </div>
             </th>
             <th class="col-header">
               <div class="col-header-inner">
-                <svg class="ball-svg" viewBox="0 0 44 44">
-                  <circle cx="22" cy="22" r="20" fill="#1a1a2e" stroke="rgba(200,0,30,0.6)" stroke-width="1.5"/>
-                  <path d="M22 2 Q42 12 42 22 Q42 34 22 42 Q14 34 14 22 Q14 10 22 2Z" fill="rgba(180,0,20,0.85)"/>
-                  <text x="22" y="21" text-anchor="middle" fill="white" font-family="Bebas Neue,sans-serif" font-size="10" font-weight="bold">8</text>
-                  <text x="22" y="30" text-anchor="middle" fill="white" font-family="Barlow Condensed,sans-serif" font-size="7">LB</text>
-                </svg>
+                <svg class="ball-svg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#1a1a2e" stroke="rgba(200,0,30,0.6)" stroke-width="1.5"/><path d="M22 2 Q42 12 42 22 Q42 34 22 42 Q14 34 14 22 Q14 10 22 2Z" fill="rgba(180,0,20,0.85)"/><text x="22" y="21" text-anchor="middle" fill="white" font-family="Bebas Neue,sans-serif" font-size="10" font-weight="bold">8</text><text x="22" y="30" text-anchor="middle" fill="white" font-family="Barlow Condensed,sans-serif" font-size="7">LB</text></svg>
                 <span class="ball-lb">8 LB</span>
               </div>
             </th>
             <th class="col-header">
               <div class="col-header-inner">
-                <svg class="ball-svg" viewBox="0 0 44 44">
-                  <circle cx="22" cy="22" r="20" fill="#1a1a2e" stroke="rgba(200,0,30,0.6)" stroke-width="1.5"/>
-                  <path d="M22 2 Q42 12 42 22 Q42 34 22 42 Q14 34 14 22 Q14 10 22 2Z" fill="rgba(180,0,20,0.85)"/>
-                  <text x="22" y="21" text-anchor="middle" fill="white" font-family="Bebas Neue,sans-serif" font-size="10" font-weight="bold">10</text>
-                  <text x="22" y="30" text-anchor="middle" fill="white" font-family="Barlow Condensed,sans-serif" font-size="7">LB</text>
-                </svg>
+                <svg class="ball-svg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#1a1a2e" stroke="rgba(200,0,30,0.6)" stroke-width="1.5"/><path d="M22 2 Q42 12 42 22 Q42 34 22 42 Q14 34 14 22 Q14 10 22 2Z" fill="rgba(180,0,20,0.85)"/><text x="22" y="21" text-anchor="middle" fill="white" font-family="Bebas Neue,sans-serif" font-size="10" font-weight="bold">10</text><text x="22" y="30" text-anchor="middle" fill="white" font-family="Barlow Condensed,sans-serif" font-size="7">LB</text></svg>
                 <span class="ball-lb">10 LB</span>
               </div>
             </th>
             <th class="col-header">
               <div class="col-header-inner">
-                <svg class="ball-svg" viewBox="0 0 44 44">
-                  <circle cx="22" cy="22" r="20" fill="#1a1a2e" stroke="rgba(200,0,30,0.6)" stroke-width="1.5"/>
-                  <path d="M22 2 Q42 12 42 22 Q42 34 22 42 Q14 34 14 22 Q14 10 22 2Z" fill="rgba(180,0,20,0.85)"/>
-                  <text x="22" y="21" text-anchor="middle" fill="white" font-family="Bebas Neue,sans-serif" font-size="10" font-weight="bold">12</text>
-                  <text x="22" y="30" text-anchor="middle" fill="white" font-family="Barlow Condensed,sans-serif" font-size="7">LB</text>
-                </svg>
+                <svg class="ball-svg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#1a1a2e" stroke="rgba(200,0,30,0.6)" stroke-width="1.5"/><path d="M22 2 Q42 12 42 22 Q42 34 22 42 Q14 34 14 22 Q14 10 22 2Z" fill="rgba(180,0,20,0.85)"/><text x="22" y="21" text-anchor="middle" fill="white" font-family="Bebas Neue,sans-serif" font-size="10" font-weight="bold">12</text><text x="22" y="30" text-anchor="middle" fill="white" font-family="Barlow Condensed,sans-serif" font-size="7">LB</text></svg>
                 <span class="ball-lb">12 LB</span>
               </div>
             </th>
@@ -476,22 +578,47 @@
         <tbody id="tableBody"></tbody>
       </table>
     </div>
-
     <div class="modal-footer">
       <button class="save-btn" id="saveBtn">SAVE WORKOUT</button>
     </div>
   </div>
 </div>
 
+<!-- SQUAT PICKER POPUP -->
+<div class="picker-overlay" id="pickerOverlay">
+  <div class="picker-box">
+    <div class="picker-title" id="pickerTitle">SELECT SQUATS</div>
+    <div class="picker-grid" id="pickerGrid"></div>
+    <button class="picker-cancel" id="pickerCancel">CANCEL</button>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
   const BALLS = [6, 8, 10, 12];
-  let workouts = JSON.parse(localStorage.getItem('squat_workouts') || '[]');
+  const SQUAT_OPTIONS = [];
+  for (let v = 100; v <= 750; v += 50) SQUAT_OPTIONS.push(v);
+
+  const PRELOAD = [
+    { date: '2026-04-10', sets: [{set:1,lb:6,reps:200},{set:2,lb:6,reps:200},{set:3,lb:6,reps:200}] },
+    { date: '2026-04-12', sets: [{set:1,lb:6,reps:200},{set:2,lb:6,reps:200},{set:3,lb:6,reps:300}] },
+    { date: '2026-04-14', sets: [{set:1,lb:6,reps:300},{set:2,lb:6,reps:300},{set:3,lb:6,reps:200}] },
+    { date: '2026-04-15', sets: [{set:1,lb:8,reps:200},{set:2,lb:8,reps:200},{set:3,lb:8,reps:100}] },
+    { date: '2026-04-18', sets: [{set:1,lb:8,reps:300},{set:2,lb:8,reps:200},{set:3,lb:8,reps:200}] },
+    { date: '2026-04-20', sets: [{set:1,lb:10,reps:300},{set:2,lb:10,reps:300},{set:3,lb:10,reps:300}] },
+    { date: '2026-04-22', sets: [{set:1,lb:8,reps:400},{set:2,lb:8,reps:400},{set:3,lb:8,reps:300},{set:4,lb:6,reps:300}] },
+    { date: '2026-04-25', sets: [{set:1,lb:12,reps:250},{set:2,lb:12,reps:200},{set:3,lb:12,reps:100}] },
+  ];
+  if (!localStorage.getItem('squat_workouts')) {
+    localStorage.setItem('squat_workouts', JSON.stringify(PRELOAD));
+  }
+  let workouts = JSON.parse(localStorage.getItem('squat_workouts'));
   let chartInstance = null;
   let setCount = 1;
+  let pickerCallback = null;
 
   function ballRadius(lb) {
-    return 8 + (lb - 6) * 1.8;
+    return (8 + (lb - 6) * 1.8) * 1.5;
   }
 
   const BALL_PLUGIN = {
@@ -512,14 +639,14 @@
           ctx.fillStyle = '#0d1b2a';
           ctx.fill();
           ctx.strokeStyle = 'rgba(200,0,30,0.9)';
-          ctx.lineWidth = 1.5;
+          ctx.lineWidth = 2;
           ctx.stroke();
           ctx.beginPath();
           ctx.arc(x + r * 0.2, y + r * 0.2, r * 0.7, Math.PI * 0.1, Math.PI * 1.1);
           ctx.fillStyle = 'rgba(180,0,20,0.85)';
           ctx.fill();
           ctx.fillStyle = 'white';
-          ctx.font = `bold ${Math.max(7, Math.round(r * 0.65))}px 'Barlow Condensed', Arial`;
+          ctx.font = `bold ${Math.max(8, Math.round(r * 0.65))}px 'Barlow Condensed', Arial`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(lb, x - r * 0.15, y - r * 0.1);
@@ -531,6 +658,38 @@
 
   Chart.register(BALL_PLUGIN);
 
+  function openPicker(label, currentVal, callback) {
+    pickerCallback = callback;
+    document.getElementById('pickerTitle').textContent = label + ' — SQUATS';
+    const grid = document.getElementById('pickerGrid');
+    grid.innerHTML = '';
+    SQUAT_OPTIONS.forEach(val => {
+      const btn = document.createElement('button');
+      btn.className = 'picker-opt' + (val === currentVal ? ' selected' : '');
+      btn.textContent = val;
+      btn.onclick = () => {
+        document.querySelectorAll('.picker-opt').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        setTimeout(() => {
+          closePicker();
+          if (pickerCallback) pickerCallback(val);
+        }, 180);
+      };
+      grid.appendChild(btn);
+    });
+    document.getElementById('pickerOverlay').classList.add('open');
+  }
+
+  function closePicker() {
+    document.getElementById('pickerOverlay').classList.remove('open');
+    pickerCallback = null;
+  }
+
+  document.getElementById('pickerCancel').onclick = closePicker;
+  document.getElementById('pickerOverlay').onclick = (e) => {
+    if (e.target === document.getElementById('pickerOverlay')) closePicker();
+  };
+
   function renderTable() {
     const tbody = document.getElementById('tableBody');
     tbody.innerHTML = '';
@@ -539,7 +698,7 @@
       tr.className = 'workout-row';
       let cells = `<td class="row-label-td">Set ${i}</td>`;
       BALLS.forEach(lb => {
-        cells += `<td><input class="squat-input" type="number" min="0" placeholder="—" data-set="${i}" data-lb="${lb}" /></td>`;
+        cells += `<td><button class="squat-pick-btn" data-set="${i}" data-lb="${lb}" data-value="">&#8212;</button></td>`;
       });
       tr.innerHTML = cells;
       tbody.appendChild(tr);
@@ -550,14 +709,26 @@
       <button class="add-set-btn" onclick="addSet()">+ ADD SET</button>
     </td>`;
     tbody.appendChild(addRow);
+
+    tbody.querySelectorAll('.squat-pick-btn').forEach(btn => {
+      btn.onclick = () => {
+        const lb = btn.dataset.lb;
+        const setNum = btn.dataset.set;
+        const cur = btn.dataset.value ? parseInt(btn.dataset.value) : null;
+        openPicker(`${lb} LB · SET ${setNum}`, cur, (val) => {
+          btn.dataset.value = val;
+          btn.textContent = val;
+          btn.classList.add('has-value');
+        });
+      };
+    });
   }
 
   function addSet() { setCount++; renderTable(); }
 
   function openModal() {
     setCount = 1;
-    const today = new Date().toISOString().split('T')[0];
-    document.getElementById('workoutDate').value = today;
+    document.getElementById('workoutDate').value = new Date().toISOString().split('T')[0];
     renderTable();
     document.getElementById('modalOverlay').classList.add('open');
   }
@@ -575,15 +746,13 @@
   document.getElementById('saveBtn').onclick = () => {
     const date = document.getElementById('workoutDate').value;
     if (!date) { alert('Please select a date.'); return; }
-    const inputs = document.querySelectorAll('.squat-input');
+    const btns = document.querySelectorAll('.squat-pick-btn');
     const sets = [];
-    inputs.forEach(inp => {
-      const val = parseInt(inp.value);
-      if (!isNaN(val) && val > 0) {
-        sets.push({ set: parseInt(inp.dataset.set), lb: parseInt(inp.dataset.lb), reps: val });
-      }
+    btns.forEach(btn => {
+      const val = btn.dataset.value ? parseInt(btn.dataset.value) : 0;
+      if (val > 0) sets.push({ set: parseInt(btn.dataset.set), lb: parseInt(btn.dataset.lb), reps: val });
     });
-    if (sets.length === 0) { alert('Enter at least one set.'); return; }
+    if (sets.length === 0) { alert('Select at least one set.'); return; }
     workouts.push({ date, sets });
     workouts.sort((a, b) => a.date.localeCompare(b.date));
     localStorage.setItem('squat_workouts', JSON.stringify(workouts));
@@ -617,6 +786,10 @@
       w.sets.forEach(s => { dailyTotals[idx] += s.reps; });
     });
 
+    const maxR = ballRadius(12);
+    const allReps = workouts.flatMap(w => w.sets.map(s => s.reps));
+    const maxY = Math.max(...dailyTotals, ...allReps, 750) * 1.15;
+
     const bubbleDatasets = [];
     BALLS.forEach(lb => {
       const data = [];
@@ -630,9 +803,7 @@
         bubbleDatasets.push({
           type: 'bubble',
           label: `${lb} LB`,
-          data,
-          lb,
-          isBubble: true,
+          data, lb, isBubble: true,
           backgroundColor: 'transparent',
           borderColor: 'transparent',
           borderWidth: 0,
@@ -644,11 +815,11 @@
       type: 'line',
       label: 'Daily Total',
       data: dailyTotals,
-      borderColor: '#f0ebe0',
-      borderWidth: 2,
-      pointBackgroundColor: '#f0ebe0',
-      pointRadius: 3,
-      pointHoverRadius: 5,
+      borderColor: '#1a1a2e',
+      borderWidth: 2.5,
+      pointBackgroundColor: '#1a1a2e',
+      pointRadius: 4,
+      pointHoverRadius: 6,
       tension: 0.35,
       fill: false,
       order: 0,
@@ -664,6 +835,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { top: maxR + 6, bottom: 2, left: 4, right: maxR + 6 } },
         interaction: { mode: 'index', intersect: false },
         plugins: {
           legend: { display: false },
@@ -688,9 +860,9 @@
             type: 'linear',
             min: -0.5,
             max: Math.max(allDates.length - 0.5, 0.5),
-            grid: { color: 'rgba(255,255,255,0.05)' },
+            grid: { color: 'rgba(0,0,0,0.07)' },
             ticks: {
-              color: '#8a9bb0',
+              color: '#333',
               font: { family: 'Barlow Condensed, sans-serif', size: 11 },
               stepSize: 1,
               callback: (val) => {
@@ -698,17 +870,18 @@
                 return (i >= 0 && i < dateLabels.length) ? dateLabels[i] : '';
               }
             },
-            border: { color: 'rgba(255,255,255,0.08)' }
+            border: { color: 'rgba(0,0,0,0.15)' }
           },
           y: {
             min: 0,
-            grid: { color: 'rgba(255,255,255,0.05)' },
+            max: maxY,
+            grid: { color: 'rgba(0,0,0,0.07)' },
             ticks: {
-              color: '#8a9bb0',
+              color: '#333',
               font: { family: 'Barlow Condensed, sans-serif', size: 11 },
-              maxTicksLimit: 5,
+              maxTicksLimit: 6,
             },
-            border: { color: 'rgba(255,255,255,0.08)' }
+            border: { color: 'rgba(0,0,0,0.15)' }
           }
         }
       }
